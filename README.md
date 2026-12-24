@@ -1,0 +1,253 @@
+# Blog — Django 课程作业（19-1 & 19-5）
+
+一个使用 **Django 5.2** 实现的简洁博客系统，完整覆盖作业 **19-1 Blog** 与 **19-5 Protected Blog** 的要求：
+
+- 博客文章公开可读，首页按发布时间从早到晚展示全部文章；
+- 注册用户登录后可以发布新文章、编辑自己的文章；
+- 每篇文章通过 `owner` 字段关联到发布者，**只有作者本人**可以编辑，视图在处理表单前进行校验；
+- 提供注册、登录、退出、Django Admin 后台和文章详情页；
+- 自带 26 个自动化测试与演示数据命令。
+
+项目仓库地址（提交前请替换为你的真实地址）：`https://github.com/<your-github-name>/django-blog`
+
+---
+
+## 功能一览
+
+| 作业要求 | 实现情况 |
+| --- | --- |
+| 新建名为 `Blog` 的 Django 项目，应用名为 `blogs` | `Blog/` 项目 + `blogs/` 应用 |
+| `BlogPost` 模型包含 `title`、`text`、`date_added` | `blogs/models.py`；`date_added` 使用 `auto_now_add=True` |
+| 创建超级用户并用 Admin 后台发布文章 | 已有 `admin` 超级用户；Admin 已注册 `BlogPost`，支持列表、筛选、搜索；演示数据含后台录入文章 |
+| 首页按时间顺序显示全部文章 | `/` 使用 `order_by("date_added")`，从早到晚展示 |
+| 新建文章表单 | `/posts/new/`，需登录，作者由后端设为 `request.user` |
+| 编辑已有文章表单 | `/posts/<id>/edit/`，需登录且仅作者本人可编辑 |
+| 每篇文章关联一个用户 | `owner = ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)` |
+| 所有文章可公开访问 | 首页与详情页不需要登录 |
+| 只有注册用户能新增文章 | `@login_required` 保护新建视图 |
+| 编辑前确认是本人文章 | `edit_post` 在构造表单前比较 `post.owner` 与 `request.user`，否则返回 403 |
+
+### 权限规则
+
+- **公开**：`/`（首页）、`/posts/<id>/`（详情）、`/register/`、`/login/`。
+- **需登录**：`/posts/new/`、`/posts/<id>/edit/`、`/logout/`（仅 POST）。
+- **仅作者**：编辑文章。非作者访问编辑地址（GET 或 POST）会得到自定义的 403 页面，文章内容不会改变。
+- **表单白名单**：`BlogPostForm.Meta.fields = ["title", "text"]`，`owner` 和 `date_added` 不在表单中，客户端无法伪造作者或发布时间。
+- **新建作者**：视图使用 `form.save(commit=False)`，设置 `post.owner = request.user` 后再保存。
+- **退出**：Django 5 的 `LogoutView` 只接受 POST，因此导航栏使用带 CSRF 令牌的表单提交。
+
+---
+
+## 快速开始
+
+环境要求：Python 3.11+（已在 Python 3.11.9 上验证）。
+
+```powershell
+cd django-blog
+
+# 1. 创建并激活虚拟环境
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 初始化数据库
+python manage.py migrate
+
+# 4. 生成演示用户和文章（幂等，可重复执行）
+python manage.py seed_demo
+
+# 5. 启动开发服务器
+python manage.py runserver
+```
+
+打开 <http://127.0.0.1:8000/> 即可访问博客；后台地址为 <http://127.0.0.1:8000/admin/>。
+
+### 演示账号
+
+| 用户名 | 密码 | 权限 |
+| --- | --- | --- |
+| `admin` | `admin123456` | 超级用户，可进入 Admin 后台 |
+| `alice` | `alice123456` | 普通用户，可发布文章并编辑自己的文章 |
+| `bob` | `bob123456` | 普通用户，用于演示越权编辑被拒绝 |
+
+> 以上账号仅用于课程演示，请勿用于真实环境。
+
+### 演示数据
+
+`python manage.py seed_demo` 会创建上述三个用户，以及 4 篇文章：
+
+- `开张第一篇`（作者 admin）
+- `为什么选择 Django`（作者 admin）
+- `周末读书笔记`（作者 admin）
+- `Alice 的第一篇文章`（作者 alice）
+
+另外，当前本地演示数据库中还通过 Admin 的 `/admin/blogs/blogpost/add/` 页面实际录入了一篇 `后台录入的短文`（作者 admin），用于验证“通过 Admin 发布文章”的要求。数据库文件 `db.sqlite3` 不提交到 Git，因为以上数据都可以用 `migrate + seed_demo` 重新生成；需要额外文章时，登录 `admin` 后在 Admin 后台点击“增加文章”即可。
+
+---
+
+## 项目结构
+
+```text
+django-blog/
+├── Blog/                         # Django 项目配置
+│   ├── settings.py               # 应用、模板、静态文件、SQLite、登录跳转
+│   ├── urls.py                   # 根路由：/admin/ 与 blogs.urls
+│   ├── asgi.py / wsgi.py
+│   └── __init__.py
+├── blogs/                        # 博客应用
+│   ├── models.py                 # BlogPost 模型
+│   ├── forms.py                  # BlogPostForm（字段白名单）
+│   ├── views.py                  # 首页/详情/新建/编辑/注册
+│   ├── urls.py                   # 应用路由与登录退出路由
+│   ├── admin.py                  # Admin 注册与配置
+│   ├── tests.py                  # 26 个自动化测试
+│   ├── migrations/
+│   │   └── 0001_initial.py
+│   └── management/commands/
+│       └── seed_demo.py          # 演示数据命令
+├── templates/                    # 模板
+│   ├── blogs/
+│   │   ├── base.html
+│   │   ├── home.html
+│   │   ├── post_detail.html
+│   │   └── post_form.html
+│   ├── registration/
+│   │   ├── login.html
+│   │   └── register.html
+│   ├── 403.html
+│   └── 404.html
+├── static/blogs/css/style.css    # 响应式页面样式
+├── docs/
+│   ├── images/                   # 运行截图
+│   ├── 实验报告-Django博客系统.docx
+│   └── 实验报告-Django博客系统.pdf
+├── requirements.txt              # 依赖清单
+├── .gitignore
+├── manage.py
+└── README.md
+```
+
+---
+
+## 数据模型
+
+```python
+class BlogPost(models.Model):
+    title = models.CharField("标题", max_length=200)
+    text = models.TextField("正文")
+    date_added = models.DateTimeField("发布时间", auto_now_add=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="blog_posts",
+        verbose_name="作者",
+    )
+
+    class Meta:
+        ordering = ["date_added"]
+
+    def get_absolute_url(self):
+        return reverse("blogs:post_detail", args=[self.pk])
+```
+
+- 用户删除时，其文章通过 `CASCADE` 一并删除。
+- `date_added` 在创建时自动写入，不出现在新建/编辑表单中。
+- `Meta.ordering = ["date_added"]` 保证默认按发布时间从早到晚排序。
+
+## 路由
+
+| URL | 视图 | 访问要求 | 说明 |
+| --- | --- | --- | --- |
+| `/` | `home` | 公开 | 按 `date_added` 升序显示全部文章 |
+| `/posts/<int:post_id>/` | `post_detail` | 公开 | 文章详情；不存在时 404 |
+| `/posts/new/` | `new_post` | 需登录 | 新建文章，作者为当前用户 |
+| `/posts/<int:post_id>/edit/` | `edit_post` | 需登录且仅作者 | 先校验所有权，再处理表单 |
+| `/register/` | `register` | 公开 | 注册成功后自动登录 |
+| `/login/` | `LoginView` | 公开 | 登录页 |
+| `/logout/` | `LogoutView` | 登录，仅 POST | 导航栏中的退出表单 |
+| `/admin/` | Django Admin | 超级用户 | 文章管理 |
+
+`edit_post` 的关键校验：
+
+```python
+@login_required
+def edit_post(request, post_id):
+    post = get_object_or_404(BlogPost, pk=post_id)
+    if post.owner != request.user:
+        raise PermissionDenied("你只能编辑自己发布的文章。")
+    if request.method == "POST":
+        form = BlogPostForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect(post)
+    else:
+        form = BlogPostForm(instance=post)
+    # 渲染 blogs/post_form.html
+```
+
+---
+
+## 自动化测试
+
+在 `django-blog/` 目录执行：
+
+```powershell
+python manage.py test blogs
+```
+
+当前结果：**26 个测试全部通过**（`Ran 26 tests in 6.809s / OK`）。
+
+测试分组：
+
+- **模型（5 个）**：字符串表示、`get_absolute_url`、作者归属、删除用户级联删除文章、默认排序。
+- **页面与权限（15 个）**：首页公开与时间顺序、详情公开与 404、匿名访问新建/编辑跳转登录、新建作者正确、伪造 `owner` 无效、标题必填、作者编辑成功、编辑表单不暴露 `owner`、非作者 GET/POST 均 403 且原文不变、无效表单、缺失文章 404。
+- **认证（3 个）**：注册自动登录、注册时密码不一致校验、登录与退出流程。
+- **后台（3 个）**：Admin 列表、通过 Admin 新增文章、非超级用户无后台修改权限。
+
+---
+
+## 运行截图
+
+### 公开首页（按时间顺序展示文章）
+
+![首页](docs/images/home_guest.png)
+
+### 作者发布文章 / 非作者编辑被拒绝
+
+| 新建文章（alice） | 越权编辑（bob 编辑 alice 的文章） |
+| --- | --- |
+| ![新建文章](docs/images/new_post_alice.png) | ![403](docs/images/forbidden_403.png) |
+
+### Django Admin 文章列表
+
+![Admin 文章列表](docs/images/admin_posts.png)
+
+---
+
+## 实验报告
+
+- Word： [`docs/实验报告-Django博客系统.docx`](docs/实验报告-Django博客系统.docx)
+- PDF： [`docs/实验报告-Django博客系统.pdf`](docs/实验报告-Django博客系统.pdf)
+
+报告共 **4 页**（要求不超过 5 页），内容包括任务、实现方法、本人贡献、结果证据、分析与反思。报告里的姓名、学号还留有空位，请提交前填写，并把 GitHub 仓库地址补充到报告和本 README 中。
+
+---
+
+## 提交前检查清单
+
+1. 在 GitHub 新建仓库（建议名为 `django-blog`），推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
+2. 把仓库权限开放给助教和老师（可加为 Collaborator，或确认老师要求的公开/私有设置）。
+3. 将本 README 中的仓库地址占位符替换为真实地址，并在实验报告中补充 GitHub 地址。
+4. 在实验报告中填写姓名、学号。
+5. 重新执行一次 `python manage.py test blogs`，确认全部通过。
+6. 确认 `git log --oneline` 能看到按功能拆分的真实提交记录。
+
+---
+
+## 已知限制与后续改进
+
+- 当前使用 SQLite、`DEBUG=True`，`SECRET_KEY` 位于源码中，仅适合课程演示；部署前应改为环境变量、关闭 DEBUG、使用 PostgreSQL 并启用 HTTPS。
+- 文章目前为纯文本，可继续增加分页、Markdown 渲染、搜索、文章删除与编辑历史。
+- 页面仅对作者展示“编辑”入口，这是界面优化；真正的权限控制始终在后端视图，后续改动也应保留自动化测试覆盖越权场景。
