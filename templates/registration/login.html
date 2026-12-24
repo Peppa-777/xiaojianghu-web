@@ -1,0 +1,43 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}登录 · Blog{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <header class="form-head">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>登录</h1>
+    <p class="form-hint">登录后可以发布新文章，并编辑你自己写下的内容。</p>
+  </header>
+
+  <form class="card form-card auth-card" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="form-errors">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">用户名</label>
+      <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
+             value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required>
+      {% for error in form.username.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">密码</label>
+      <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
+             autocomplete="current-password" required>
+      {% for error in form.password.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
+    </div>
+
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    <button class="btn btn-primary btn-block" type="submit">登录</button>
+    <p class="auth-switch">还没有账号？<a href="{% url 'blogs:register' %}">立即注册</a></p>
+  </form>
+</section>
+{% endblock %}

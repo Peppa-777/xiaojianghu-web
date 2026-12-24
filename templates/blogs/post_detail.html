@@ -1,0 +1,33 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }} · Blog{% endblock %}
+
+{% block content %}
+<article class="article">
+  <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">←</span> 返回文章列表</a>
+
+  <header class="article-head">
+    <p class="eyebrow">POST</p>
+    <h1>{{ post.title }}</h1>
+    <div class="post-meta">
+      <span class="avatar" aria-hidden="true">{{ post.owner.username|slice:":1"|upper }}</span>
+      <span class="author">{{ post.owner.username }}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日 H:i" }}</time>
+    </div>
+  </header>
+
+  <div class="article-body">
+    {{ post.text|linebreaks }}
+  </div>
+
+  <footer class="article-footer">
+    {% if user == post.owner %}
+      <a class="btn btn-primary" href="{% url 'blogs:edit_post' post.pk %}">编辑这篇文章</a>
+    {% elif not user.is_authenticated %}
+      <a class="btn btn-ghost" href="{% url 'blogs:login' %}?next={% url 'blogs:new_post' %}">登录后写文章</a>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'blogs:home' %}">返回首页</a>
+  </footer>
+</article>
+{% endblock %}

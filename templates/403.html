@@ -1,0 +1,12 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}无权操作 · Blog{% endblock %}
+
+{% block content %}
+<section class="empty-state error-page">
+  <div class="error-code" aria-hidden="true">403</div>
+  <h2>你没有权限执行这个操作</h2>
+  <p>{{ exception|default:"你只能编辑自己发布的文章。" }}</p>
+  <a class="btn btn-primary" href="{% url 'blogs:home' %}">返回首页</a>
+</section>
+{% endblock %}

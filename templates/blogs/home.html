@@ -1,0 +1,63 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}首页 · Blog{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">PERSONAL BLOG</p>
+  <h1>记录思考，<br>分享见闻。</h1>
+  <p class="hero-text">
+    一个用 Django 搭建的简洁博客。所有人都可以自由阅读，
+    注册用户可以用自己的账号发布文章，并管理自己写下的内容。
+  </p>
+  <div class="hero-actions">
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">写一篇文章</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'blogs:register' %}">注册成为作者</a>
+      <a class="btn btn-ghost" href="{% url 'blogs:login' %}">已有账号，登录</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="all-posts-title">
+  <div class="section-head">
+    <h2 id="all-posts-title">全部文章</h2>
+    <span class="count">{{ posts|length }} 篇 · 按发布时间从早到晚</span>
+  </div>
+
+  <div class="post-list">
+    {% for post in posts %}
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="avatar" aria-hidden="true">{{ post.owner.username|slice:":1"|upper }}</span>
+          <span class="author">{{ post.owner.username }}</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日 H:i" }}</time>
+        </div>
+        <h3 class="post-title">
+          <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </h3>
+        <p class="post-excerpt">{{ post.text|truncatechars:160 }}</p>
+        <div class="post-footer">
+          <a class="read-more" href="{{ post.get_absolute_url }}">阅读全文 <span aria-hidden="true">→</span></a>
+          {% if user == post.owner %}
+            <a class="edit-link" href="{% url 'blogs:edit_post' post.pk %}">编辑</a>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <div class="empty-mark" aria-hidden="true">✎</div>
+        <h3>还没有文章</h3>
+        <p>这里空空如也。登录后写下第一篇文章，让这里热闹起来吧。</p>
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">写第一篇文章</a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'blogs:login' %}">登录后开始写作</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
