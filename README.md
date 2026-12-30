@@ -9,7 +9,7 @@
 - 全站采用黑白纸纹、墨色正文与蓝绿印章的水墨视觉，导航、表单、提示与示例文章均使用网文小说风格文案；
 - 自带 26 个自动化测试与演示数据命令。
 
-项目名为 **小江湖web**；GitHub 仓库 URL 使用 ASCII 名称 `xiaojianghu-web`（提交前请把“你的用户名”替换为真实 GitHub 用户名）：`https://github.com/你的用户名/xiaojianghu-web`
+项目名为 **小江湖web**；GitHub 仓库地址：`https://github.com/Peppa-777/xiaojianghu-web`
 
 ---
 
@@ -267,15 +267,15 @@ python manage.py test blogs
 - Word 版备份：[`docs/实验报告-Django博客系统.docx`](docs/实验报告-Django博客系统.docx)
 - Word 版 PDF：[`docs/实验报告-Django博客系统.pdf`](docs/实验报告-Django博客系统.pdf)
 
-Overleaf 版正文共 **4 页**（要求不超过 5 页），含封面与批阅页共 6 页；编译方式为 XeLaTeX（Overleaf 中选择 XeLaTeX，中文字体使用 Noto Serif CJK SC，本地会自动回退到 SimSun）。Word 版共 5 页（含 AI 使用声明，仍不超过 5 页）。报告中已填写姓名“陈沛杰”、学号“2025681107”；提交前仍需把 GitHub 仓库地址补充到报告和本 README 中。
+Overleaf 版正文共 **4 页**（要求不超过 5 页），含封面与批阅页共 6 页；编译方式为 XeLaTeX（Overleaf 中选择 XeLaTeX，中文字体使用 Noto Serif CJK SC，本地会自动回退到 SimSun）。Word 版共 5 页（含 AI 使用声明，仍不超过 5 页）。报告中已填写姓名“陈沛杰”、学号“2025681107”和 GitHub 仓库地址 `https://github.com/Peppa-777/xiaojianghu-web`。
 
 ---
 
 ## 提交前检查清单
 
-1. 在 GitHub 新建仓库 **小江湖web**（仓库 URL 使用 `xiaojianghu-web`，描述可写“小江湖web——Django 博客系统”），推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
+1. 将 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告推送到 GitHub 仓库 **小江湖web**：`https://github.com/Peppa-777/xiaojianghu-web`。
 2. 把仓库权限开放给助教和老师（可加为 Collaborator，或确认老师要求的公开/私有设置）。
-3. 将本 README 中的仓库地址占位符替换为真实地址，并在实验报告中补充 GitHub 地址。
+3. 确认 README 和实验报告中的 GitHub 地址为 `https://github.com/Peppa-777/xiaojianghu-web`。
 4. 重新执行一次 `python manage.py test blogs`，确认全部通过。
 5. 确认 `git log --oneline` 能看到按功能拆分的真实提交记录。
 
