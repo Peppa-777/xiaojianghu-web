@@ -1,20 +1,20 @@
-/* 墨痕录 · 水墨宣纸主题 */
+/* 墨痕录 · 黑白水墨 · 蓝绿点染 */
 :root {
-  --paper: #f3eee2;
-  --paper-light: #faf6ec;
-  --paper-deep: #e8e0cf;
-  --ink: #1d1b17;
-  --ink-2: #34312b;
-  --ink-soft: #5d574c;
-  --ink-faint: #8a8377;
-  --line: rgba(29, 27, 23, 0.16);
-  --line-soft: rgba(29, 27, 23, 0.09);
-  --seal: #9c3527;
-  --seal-dark: #7c271d;
-  --jade: #46594f;
-  --danger: #a33b2b;
+  --paper: #f2f2ef;
+  --paper-light: #fbfbf9;
+  --paper-deep: #e6e6e2;
+  --ink: #171717;
+  --ink-2: #2d2d2d;
+  --ink-soft: #565656;
+  --ink-faint: #858585;
+  --line: rgba(23, 23, 23, 0.16);
+  --line-soft: rgba(23, 23, 23, 0.09);
+  --accent: #2f6b66;
+  --accent-dark: #1f4f4b;
+  --teal: #5b8f8a;
+  --danger: #234f4b;
   --radius: 2px;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 26px rgba(29, 27, 23, 0.06);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 26px rgba(23, 23, 23, 0.06);
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --kai: "STKaiti", "KaiTi", "Kaiti SC", "Noto Serif SC", "Songti SC", serif;
   --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
@@ -35,11 +35,11 @@ body {
   flex-direction: column;
   background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse at 8% 0%, rgba(70, 89, 79, 0.10), transparent 44rem),
-    radial-gradient(ellipse at 92% 10%, rgba(156, 53, 39, 0.055), transparent 30rem),
-    radial-gradient(ellipse at 50% 100%, rgba(93, 87, 76, 0.08), transparent 46rem),
-    repeating-linear-gradient(0deg, rgba(29, 27, 23, 0.018) 0, rgba(29, 27, 23, 0.018) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(29, 27, 23, 0.013) 0, rgba(29, 27, 23, 0.013) 1px, transparent 1px, transparent 7px);
+    radial-gradient(ellipse at 8% 0%, rgba(47, 107, 102, 0.10), transparent 44rem),
+    radial-gradient(ellipse at 92% 10%, rgba(47, 107, 102, 0.055), transparent 30rem),
+    radial-gradient(ellipse at 50% 100%, rgba(23, 23, 23, 0.08), transparent 46rem),
+    repeating-linear-gradient(0deg, rgba(23, 23, 23, 0.018) 0, rgba(23, 23, 23, 0.018) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(23, 23, 23, 0.013) 0, rgba(23, 23, 23, 0.013) 1px, transparent 1px, transparent 7px);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 16px;
@@ -63,7 +63,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--seal);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -77,7 +77,7 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(243, 238, 226, 0.88);
+  background: rgba(244, 244, 241, 0.88);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -87,7 +87,7 @@ textarea:focus-visible {
   content: "";
   display: block;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(29, 27, 23, 0.2) 22%, rgba(29, 27, 23, 0.2) 78%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(23, 23, 23, 0.2) 22%, rgba(23, 23, 23, 0.2) 78%, transparent);
   opacity: 0.45;
 }
 
@@ -112,12 +112,12 @@ textarea:focus-visible {
   width: 38px;
   height: 38px;
   border-radius: var(--radius);
-  background: var(--seal);
-  color: #f8f2e5;
+  background: var(--accent);
+  color: #f7f7f4;
   font-family: var(--kai);
   font-size: 1.15rem;
   line-height: 1;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 2px 3px 0 rgba(29, 27, 23, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 2px 3px 0 rgba(23, 23, 23, 0.14);
   transform: rotate(-2deg);
 }
 
@@ -165,12 +165,12 @@ textarea:focus-visible {
   right: 100%;
   bottom: 2px;
   height: 1px;
-  background: var(--seal);
+  background: var(--accent);
   transition: right 0.22s ease;
 }
 
 .nav-links > a:not(.nav-cta):hover {
-  color: var(--seal-dark);
+  color: var(--accent-dark);
 }
 
 .nav-links > a:not(.nav-cta):hover::after {
@@ -180,19 +180,19 @@ textarea:focus-visible {
 .nav-cta {
   padding: 8px 20px;
   border-radius: var(--radius);
-  background: var(--seal);
-  color: #fbf6ea;
+  background: var(--accent);
+  color: #f8f8f5;
   font-family: var(--kai);
   font-weight: 600;
   letter-spacing: 0.16em;
-  box-shadow: 2px 2px 0 rgba(29, 27, 23, 0.14);
+  box-shadow: 2px 2px 0 rgba(23, 23, 23, 0.14);
   transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .nav-cta:hover {
-  background: var(--seal-dark);
+  background: var(--accent-dark);
   transform: translateY(-1px);
-  box-shadow: 3px 4px 0 rgba(29, 27, 23, 0.12);
+  box-shadow: 3px 4px 0 rgba(23, 23, 23, 0.12);
 }
 
 .nav-user {
@@ -209,8 +209,8 @@ textarea:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--seal);
-  box-shadow: 0 0 0 3px rgba(156, 53, 39, 0.12);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 107, 102, 0.12);
 }
 
 .logout-form {
@@ -231,7 +231,7 @@ textarea:focus-visible {
 }
 
 .link-btn:hover {
-  color: var(--seal);
+  color: var(--accent);
 }
 
 /* ---------- 主体与消息 ---------- */
@@ -251,19 +251,19 @@ textarea:focus-visible {
   padding: 12px 18px;
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
-  border-left: 3px solid var(--seal);
-  background: rgba(255, 252, 245, 0.6);
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--ink-2);
   font-size: 0.95rem;
   letter-spacing: 0.03em;
 }
 
 .message-success {
-  border-left-color: var(--jade);
+  border-left-color: var(--teal);
 }
 
 .message-error {
-  border-left-color: var(--seal);
+  border-left-color: var(--accent);
 }
 
 /* ---------- 首屏 ---------- */
@@ -285,7 +285,7 @@ textarea:focus-visible {
   top: 40px;
   width: 560px;
   height: 420px;
-  background: radial-gradient(ellipse at center, rgba(70, 89, 79, 0.09), transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(47, 107, 102, 0.09), transparent 68%);
   pointer-events: none;
 }
 
@@ -299,7 +299,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   margin: 0 0 22px;
-  color: var(--seal);
+  color: var(--accent);
   font-family: var(--serif);
   font-size: 0.78rem;
   letter-spacing: 0.3em;
@@ -310,7 +310,7 @@ textarea:focus-visible {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--seal);
+  background: var(--accent);
 }
 
 .hero-title {
@@ -325,7 +325,7 @@ textarea:focus-visible {
 
 .hero-title em {
   position: relative;
-  color: var(--seal);
+  color: var(--accent);
   font-style: normal;
   white-space: nowrap;
 }
@@ -337,7 +337,7 @@ textarea:focus-visible {
   right: -3%;
   bottom: -3px;
   height: 10px;
-  background: radial-gradient(ellipse at center, rgba(156, 53, 39, 0.2), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(47, 107, 102, 0.2), transparent 72%);
 }
 
 .hero-text {
@@ -374,7 +374,7 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 18px 30px rgba(29, 27, 23, 0.08));
+  filter: drop-shadow(0 18px 30px rgba(23, 23, 23, 0.08));
 }
 
 /* ---------- 按钮 ---------- */
@@ -395,27 +395,27 @@ textarea:focus-visible {
 }
 
 .btn-primary {
-  background: var(--seal);
-  color: #fbf6ea;
-  box-shadow: 3px 3px 0 rgba(29, 27, 23, 0.14);
+  background: var(--accent);
+  color: #f8f8f5;
+  box-shadow: 3px 3px 0 rgba(23, 23, 23, 0.14);
 }
 
 .btn-primary:hover {
-  background: var(--seal-dark);
+  background: var(--accent-dark);
   transform: translateY(-1px);
-  box-shadow: 4px 5px 0 rgba(29, 27, 23, 0.12);
+  box-shadow: 4px 5px 0 rgba(23, 23, 23, 0.12);
 }
 
 .btn-ghost {
-  border-color: rgba(29, 27, 23, 0.28);
+  border-color: rgba(23, 23, 23, 0.28);
   background: transparent;
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  border-color: var(--seal);
-  background: rgba(156, 53, 39, 0.045);
-  color: var(--seal);
+  border-color: var(--accent);
+  background: rgba(47, 107, 102, 0.045);
+  color: var(--accent);
 }
 
 .btn-block {
@@ -445,12 +445,12 @@ textarea:focus-visible {
   bottom: -1px;
   width: 86px;
   height: 2px;
-  background: var(--seal);
+  background: var(--accent);
 }
 
 .section-kicker {
   margin: 0 0 4px;
-  color: var(--seal);
+  color: var(--accent);
   font-family: var(--sans);
   font-size: 0.72rem;
   letter-spacing: 0.32em;
@@ -483,7 +483,7 @@ textarea:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 252, 245, 0.58);
+  background: rgba(255, 255, 255, 0.58);
   box-shadow: var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -495,7 +495,7 @@ textarea:focus-visible {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--seal);
+  background: var(--accent);
   opacity: 0.75;
   z-index: 1;
 }
@@ -504,13 +504,13 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(29, 27, 23, 0.045);
+  border: 1px solid rgba(23, 23, 23, 0.045);
   pointer-events: none;
 }
 
 .post-card:hover {
-  border-color: rgba(29, 27, 23, 0.3);
-  box-shadow: 0 10px 28px rgba(29, 27, 23, 0.09);
+  border-color: rgba(23, 23, 23, 0.3);
+  box-shadow: 0 10px 28px rgba(23, 23, 23, 0.09);
   transform: translateY(-2px);
 }
 
@@ -522,7 +522,7 @@ textarea:focus-visible {
   gap: 4px;
   padding: 20px 0;
   border-right: 1px solid var(--line-soft);
-  background: linear-gradient(180deg, rgba(29, 27, 23, 0.035), transparent 68%);
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.035), transparent 68%);
   color: var(--ink-soft);
   font-family: var(--kai);
 }
@@ -534,7 +534,7 @@ textarea:focus-visible {
 }
 
 .post-index strong {
-  color: var(--seal);
+  color: var(--accent);
   font-size: 1.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -560,10 +560,10 @@ textarea:focus-visible {
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid rgba(156, 53, 39, 0.35);
+  border: 1px solid rgba(47, 107, 102, 0.35);
   border-radius: 50%;
-  background: rgba(156, 53, 39, 0.07);
-  color: var(--seal);
+  background: rgba(47, 107, 102, 0.07);
+  color: var(--accent);
   font-family: var(--kai);
   font-size: 0.78rem;
   line-height: 1;
@@ -593,7 +593,7 @@ textarea:focus-visible {
 }
 
 .post-title a:hover {
-  color: var(--seal);
+  color: var(--accent);
 }
 
 .post-excerpt {
@@ -613,7 +613,7 @@ textarea:focus-visible {
 }
 
 .read-more {
-  color: var(--seal-dark);
+  color: var(--accent-dark);
   font-family: var(--kai);
   font-size: 1rem;
   letter-spacing: 0.08em;
@@ -637,7 +637,7 @@ textarea:focus-visible {
 
 .edit-link:hover {
   border-color: currentColor;
-  color: var(--seal);
+  color: var(--accent);
 }
 
 .empty-state {
@@ -645,7 +645,7 @@ textarea:focus-visible {
   padding: 64px 24px;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 252, 245, 0.35);
+  background: rgba(255, 255, 255, 0.35);
   text-align: center;
 }
 
@@ -657,7 +657,7 @@ textarea:focus-visible {
   margin: 0 auto 18px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  color: var(--seal);
+  color: var(--accent);
   font-family: var(--kai);
   font-size: 1.4rem;
 }
@@ -702,11 +702,11 @@ textarea:focus-visible {
 }
 
 .back-link:hover {
-  color: var(--seal);
+  color: var(--accent);
 }
 
 .article-ornament {
-  color: var(--seal);
+  color: var(--accent);
   font-size: 0.9rem;
   opacity: 0.65;
 }
@@ -725,7 +725,7 @@ textarea:focus-visible {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--seal);
+  background: var(--accent);
 }
 
 .article-head h1 {
@@ -753,7 +753,7 @@ textarea:focus-visible {
   justify-content: center;
   gap: 12px;
   margin: 0 0 34px;
-  color: var(--seal);
+  color: var(--accent);
 }
 
 .article-divider span {
@@ -766,12 +766,12 @@ textarea:focus-visible {
   display: block;
   width: 5px;
   height: 5px;
-  background: var(--seal);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
 .article-body {
-  color: #28251f;
+  color: #1f1f1f;
   font-size: 1.08rem;
   line-height: 2.15;
 }
@@ -839,7 +839,7 @@ textarea:focus-visible {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--seal);
+  background: var(--accent);
 }
 
 .form-head h1 {
@@ -862,7 +862,7 @@ textarea:focus-visible {
   padding: 32px 34px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 252, 245, 0.62);
+  background: rgba(255, 255, 255, 0.62);
   box-shadow: var(--shadow);
 }
 
@@ -870,7 +870,7 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(29, 27, 23, 0.045);
+  border: 1px solid rgba(23, 23, 23, 0.045);
   pointer-events: none;
 }
 
@@ -898,7 +898,7 @@ textarea:focus-visible {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(243, 238, 226, 0.52);
+  background: rgba(244, 244, 241, 0.52);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1rem;
@@ -914,14 +914,14 @@ textarea:focus-visible {
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--seal);
+  border-color: var(--accent);
   background: var(--paper-light);
-  box-shadow: 0 0 0 3px rgba(156, 53, 39, 0.08);
+  box-shadow: 0 0 0 3px rgba(47, 107, 102, 0.08);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #a49c8e;
+  color: #999999;
 }
 
 .field-error input,
@@ -950,9 +950,9 @@ textarea:focus-visible {
 .form-errors {
   margin-bottom: 20px;
   padding: 12px 16px;
-  border-left: 3px solid var(--seal);
-  background: rgba(156, 53, 39, 0.06);
-  color: var(--seal-dark);
+  border-left: 3px solid var(--accent);
+  background: rgba(47, 107, 102, 0.06);
+  color: var(--accent-dark);
   font-size: 0.9rem;
 }
 
@@ -977,8 +977,8 @@ textarea:focus-visible {
 }
 
 .auth-switch a {
-  color: var(--seal);
-  border-bottom: 1px solid rgba(156, 53, 39, 0.35);
+  color: var(--accent);
+  border-bottom: 1px solid rgba(47, 107, 102, 0.35);
 }
 
 .form-quote {
@@ -996,8 +996,8 @@ textarea:focus-visible {
   margin: 60px auto 0;
   padding: 56px 24px 60px;
   background:
-    radial-gradient(ellipse at 50% 15%, rgba(70, 89, 79, 0.08), transparent 60%),
-    rgba(255, 252, 245, 0.5);
+    radial-gradient(ellipse at 50% 15%, rgba(47, 107, 102, 0.08), transparent 60%),
+    rgba(255, 255, 255, 0.5);
 }
 
 .error-page .eyebrow {
@@ -1009,17 +1009,17 @@ textarea:focus-visible {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--seal);
+  background: var(--accent);
 }
 
 .error-code {
-  color: var(--seal);
+  color: var(--accent);
   font-family: var(--kai);
   font-size: clamp(5rem, 15vw, 9rem);
   line-height: 1;
   letter-spacing: 0.08em;
   opacity: 0.88;
-  text-shadow: 4px 5px 0 rgba(29, 27, 23, 0.06);
+  text-shadow: 4px 5px 0 rgba(23, 23, 23, 0.06);
 }
 
 .error-page h2 {
@@ -1050,7 +1050,7 @@ textarea:focus-visible {
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--line);
-  background: rgba(232, 224, 207, 0.35);
+  background: rgba(232, 232, 228, 0.35);
 }
 
 .footer-inner {
