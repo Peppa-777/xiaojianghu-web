@@ -55,6 +55,8 @@
 
 环境要求：Python 3.11+（已在 Python 3.11.9 上验证）。
 
+Windows 下也可以直接双击项目根目录的 `启动博客.bat`：脚本会启动开发服务器并自动打开浏览器；如果还没有数据库，会先自动执行迁移和演示数据初始化。
+
 ```powershell
 cd django-blog
 
@@ -142,6 +144,7 @@ django-blog/
 │   ├── 实验报告-Django博客系统.docx
 │   └── 实验报告-Django博客系统.pdf
 ├── requirements.txt              # 依赖清单
+├── 启动博客.bat                   # Windows 一键启动脚本
 ├── .gitignore
 ├── manage.py
 └── README.md
