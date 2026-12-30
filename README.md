@@ -9,7 +9,7 @@
 - 全站采用黑白纸纹、墨色正文与蓝绿印章的水墨视觉，导航、表单、提示与示例文章均使用网文小说风格文案；
 - 自带 26 个自动化测试与演示数据命令。
 
-项目仓库地址（提交前请替换为你的真实地址）：`https://github.com/<your-github-name>/django-blog`
+项目仓库名为 **小小网页**；仓库地址（提交前请替换为你的真实地址）：`https://github.com/你的用户名/小小网页`
 
 ---
 
@@ -135,6 +135,10 @@ django-blog/
 ├── static/blogs/css/style.css    # 响应式页面样式
 ├── docs/
 │   ├── images/                   # 运行截图
+│   ├── overleaf-report/
+│   │   ├── main.tex              # SZU 实验报告模板（Overleaf，XeLaTeX）
+│   │   ├── main.pdf              # 模板编译后的最新版报告
+│   │   └── figs/                 # 报告用截图
 │   ├── 实验报告-Django博客系统.docx
 │   └── 实验报告-Django博客系统.pdf
 ├── requirements.txt              # 依赖清单
@@ -256,16 +260,17 @@ python manage.py test blogs
 
 ## 实验报告
 
-- Word： [`docs/实验报告-Django博客系统.docx`](docs/实验报告-Django博客系统.docx)
-- PDF： [`docs/实验报告-Django博客系统.pdf`](docs/实验报告-Django博客系统.pdf)
+- 按 SZU 模板排版的 Overleaf 报告（推荐）：[`docs/overleaf-report/main.tex`](docs/overleaf-report/main.tex)，编译后的 PDF：[`docs/overleaf-report/main.pdf`](docs/overleaf-report/main.pdf)
+- Word 版备份：[`docs/实验报告-Django博客系统.docx`](docs/实验报告-Django博客系统.docx)
+- Word 版 PDF：[`docs/实验报告-Django博客系统.pdf`](docs/实验报告-Django博客系统.pdf)
 
-报告共 **4 页**（要求不超过 5 页），内容包括任务、实现方法、本人贡献、结果证据、分析与反思。报告里的姓名、学号还留有空位，请提交前填写，并把 GitHub 仓库地址补充到报告和本 README 中。
+Overleaf 版正文共 **4 页**（要求不超过 5 页），含封面与批阅页共 6 页；编译方式为 XeLaTeX（Overleaf 中选择 XeLaTeX，中文字体使用 Noto Serif CJK SC，本地会自动回退到 SimSun）。Word 版共 4 页。报告里的姓名、学号还留有空位，请提交前填写，并把 GitHub 仓库地址补充到报告和本 README 中。
 
 ---
 
 ## 提交前检查清单
 
-1. 在 GitHub 新建仓库（建议名为 `django-blog`），推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
+1. 在 GitHub 新建仓库 **小小网页**，推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
 2. 把仓库权限开放给助教和老师（可加为 Collaborator，或确认老师要求的公开/私有设置）。
 3. 将本 README 中的仓库地址占位符替换为真实地址，并在实验报告中补充 GitHub 地址。
 4. 在实验报告中填写姓名、学号。
