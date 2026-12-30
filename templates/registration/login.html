@@ -1,16 +1,16 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}登录 · Blog{% endblock %}
+{% block title %}故人归卷 · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="auth-page">
   <header class="form-head">
-    <p class="eyebrow">WELCOME BACK</p>
-    <h1>登录</h1>
-    <p class="form-hint">登录后可以发布新文章，并编辑你自己写下的内容。</p>
+    <p class="eyebrow">故人归卷</p>
+    <h1>登卷</h1>
+    <p class="form-hint">门外风雨正急，故人且入卷中。登卷之后，可续写自己的故事。</p>
   </header>
 
-  <form class="card form-card auth-card" method="post" novalidate>
+  <form class="form-card auth-card" method="post" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors %}
       <div class="form-errors">
@@ -21,14 +21,14 @@
     <div class="field">
       <label for="{{ form.username.id_for_label }}">用户名</label>
       <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
-             value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required>
+             value="{{ form.username.value|default:'' }}" placeholder="你的名号" autocomplete="username" autofocus required>
       {% for error in form.username.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
     </div>
 
     <div class="field">
       <label for="{{ form.password.id_for_label }}">密码</label>
       <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
-             autocomplete="current-password" required>
+             placeholder="只你知晓的暗语" autocomplete="current-password" required>
       {% for error in form.password.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
     </div>
 
@@ -36,8 +36,8 @@
       <input type="hidden" name="next" value="{{ next }}">
     {% endif %}
 
-    <button class="btn btn-primary btn-block" type="submit">登录</button>
-    <p class="auth-switch">还没有账号？<a href="{% url 'blogs:register' %}">立即注册</a></p>
+    <button class="btn btn-primary btn-block" type="submit">推门入卷</button>
+    <p class="auth-switch">初来乍到？<a href="{% url 'blogs:register' %}">写一纸名帖，入卷</a></p>
   </form>
 </section>
 {% endblock %}

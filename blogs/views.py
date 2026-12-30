@@ -30,7 +30,7 @@ def new_post(request):
             post = form.save(commit=False)
             post.owner = request.user
             post.save()
-            messages.success(request, "文章发布成功。")
+            messages.success(request, "新章已落墨，静候有缘人翻卷。")
             return redirect(post)
     else:
         form = BlogPostForm()
@@ -40,9 +40,9 @@ def new_post(request):
         "blogs/post_form.html",
         {
             "form": form,
-            "page_title": "写新文章",
-            "eyebrow": "NEW POST",
-            "submit_label": "发布文章",
+            "page_title": "落笔开新卷",
+            "eyebrow": "新章未干",
+            "submit_label": "落墨成章",
         },
     )
 
@@ -63,7 +63,7 @@ def edit_post(request, post_id):
         form = BlogPostForm(request.POST, instance=post)
         if form.is_valid():
             form.save()
-            messages.success(request, "文章已更新。")
+            messages.success(request, "旧章已修订，墨迹未干。")
             return redirect(post)
     else:
         form = BlogPostForm(instance=post)
@@ -74,9 +74,9 @@ def edit_post(request, post_id):
         {
             "form": form,
             "post": post,
-            "page_title": "编辑文章",
-            "eyebrow": "EDIT POST",
-            "submit_label": "保存修改",
+            "page_title": "修订旧章节",
+            "eyebrow": "旧卷重提",
+            "submit_label": "封笔存卷",
         },
     )
 
@@ -91,7 +91,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, "注册成功，欢迎加入 Blog！")
+            messages.success(request, "名帖已递，欢迎入卷。")
             return redirect("blogs:home")
     else:
         form = UserCreationForm()

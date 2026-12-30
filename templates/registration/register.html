@@ -1,16 +1,16 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}注册 · Blog{% endblock %}
+{% block title %}初入江湖 · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="auth-page">
   <header class="form-head">
-    <p class="eyebrow">JOIN THE BLOG</p>
-    <h1>注册账号</h1>
-    <p class="form-hint">只需要一个用户名和密码，就可以开始写文章。</p>
+    <p class="eyebrow">初入江湖</p>
+    <h1>入卷</h1>
+    <p class="form-hint">只需一个名号与一串暗语，便可在这卷墨痕里留下自己的名字。</p>
   </header>
 
-  <form class="card form-card auth-card" method="post" novalidate>
+  <form class="form-card auth-card" method="post" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors %}
       <div class="form-errors">{{ form.non_field_errors }}</div>
@@ -27,8 +27,8 @@
       </div>
     {% endfor %}
 
-    <button class="btn btn-primary btn-block" type="submit">注册并登录</button>
-    <p class="auth-switch">已经有账号了？<a href="{% url 'blogs:login' %}">直接登录</a></p>
+    <button class="btn btn-primary btn-block" type="submit">落名入卷</button>
+    <p class="auth-switch">已有一纸名帖？<a href="{% url 'blogs:login' %}">回卷登门</a></p>
   </form>
 </section>
 {% endblock %}

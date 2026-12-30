@@ -13,17 +13,21 @@ class BlogPostForm(forms.ModelForm):
     class Meta:
         model = BlogPost
         fields = ["title", "text"]
+        labels = {
+            "title": "卷名",
+            "text": "正文",
+        }
         widgets = {
             "title": forms.TextInput(
                 attrs={
-                    "placeholder": "给文章起一个标题",
+                    "placeholder": "为这一卷起个名字……",
                     "autocomplete": "off",
                     "maxlength": 200,
                 }
             ),
             "text": forms.Textarea(
                 attrs={
-                    "placeholder": "写下你的想法……",
+                    "placeholder": "此处落墨：写你的江湖、故人，或一场未完的梦……",
                     "rows": 12,
                 }
             ),

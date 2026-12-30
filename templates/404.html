@@ -1,12 +1,15 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}页面不存在 · Blog{% endblock %}
+{% block title %}墨尽纸空 · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="empty-state error-page">
   <div class="error-code" aria-hidden="true">404</div>
-  <h2>找不到这个页面</h2>
-  <p>你访问的文章可能已被删除，或者链接输入有误。</p>
-  <a class="btn btn-primary" href="{% url 'blogs:home' %}">返回首页</a>
+  <p class="eyebrow">墨尽纸空</p>
+  <h2>此页已随烟云散</h2>
+  <p>你要找的那一卷，也许被风吹散，也许从未落墨。不如回到卷首，另寻一段故事。</p>
+  <div class="error-actions">
+    <a class="btn btn-primary" href="{% url 'blogs:home' %}">回卷首</a>
+  </div>
 </section>
 {% endblock %}

@@ -1,12 +1,16 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}无权操作 · Blog{% endblock %}
+{% block title %}此卷有主 · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="empty-state error-page">
   <div class="error-code" aria-hidden="true">403</div>
-  <h2>你没有权限执行这个操作</h2>
-  <p>{{ exception|default:"你只能编辑自己发布的文章。" }}</p>
-  <a class="btn btn-primary" href="{% url 'blogs:home' %}">返回首页</a>
+  <p class="eyebrow">墨痕有规</p>
+  <h2>此卷已有执笔人</h2>
+  <p>江湖有规矩，笔墨也有归处。这一卷既由他人落墨，便不容第二只手改写。</p>
+  <p class="error-rule">{{ exception|default:"你只能编辑自己发布的文章。" }}</p>
+  <div class="error-actions">
+    <a class="btn btn-primary" href="{% url 'blogs:home' %}">回卷首</a>
+  </div>
 </section>
 {% endblock %}

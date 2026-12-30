@@ -1,11 +1,12 @@
-# Blog — Django 课程作业（19-1 & 19-5）
+# 墨痕录 — Django 课程作业（19-1 & 19-5）
 
-一个使用 **Django 5.2** 实现的简洁博客系统，完整覆盖作业 **19-1 Blog** 与 **19-5 Protected Blog** 的要求：
+一个使用 **Django 5.2** 实现的**水墨风网文博客**（品牌名“墨痕录 / INK SCROLLS”），完整覆盖作业 **19-1 Blog** 与 **19-5 Protected Blog** 的要求：
 
 - 博客文章公开可读，首页按发布时间从早到晚展示全部文章；
 - 注册用户登录后可以发布新文章、编辑自己的文章；
 - 每篇文章通过 `owner` 字段关联到发布者，**只有作者本人**可以编辑，视图在处理表单前进行校验；
 - 提供注册、登录、退出、Django Admin 后台和文章详情页；
+- 全站采用宣纸纹理、墨色与朱印的水墨视觉，导航、表单、提示与示例文章均使用网文小说风格文案；
 - 自带 26 个自动化测试与演示数据命令。
 
 项目仓库地址（提交前请替换为你的真实地址）：`https://github.com/<your-github-name>/django-blog`
@@ -35,6 +36,18 @@
 - **表单白名单**：`BlogPostForm.Meta.fields = ["title", "text"]`，`owner` 和 `date_added` 不在表单中，客户端无法伪造作者或发布时间。
 - **新建作者**：视图使用 `form.save(commit=False)`，设置 `post.owner = request.user` 后再保存。
 - **退出**：Django 5 的 `LogoutView` 只接受 POST，因此导航栏使用带 CSRF 令牌的表单提交。
+
+---
+
+## 视觉与文案
+
+- **配色与质感**：宣纸底色（`#f3eee2`）、墨色正文（`#1d1b17`）、朱砂印章（`#9c3527`）、青墨点缀（`#46594f`）；用 CSS 渐变与细纹模拟纸纤维，卡片边框模拟卷轴装裱。
+- **首屏**：左侧为台词式标题“落笔成章，字里有江湖。”与入卷按钮，右侧为内联 SVG 水墨月夜、远山、孤舟与“墨”字朱印（不依赖外部图片）。
+- **字体**：标题与按钮使用楷体，正文使用宋体；不加载外部字体或 CDN，离线也能正常显示。
+- **网文化文案**：导航为“卷首 / 登卷 / 入卷 / 执笔 / 合卷”，登录为“登卷”，注册为“入卷”，文章为“卷”，新建与编辑为“落笔开新卷 / 修订旧章节”，403 为“此卷已有执笔人”。
+- **示例文章**：演示库内置《第一章　雨落青石巷》《第二章　灯下旧剑鸣》《第三章　山雨欲来时》《外传　她寄来的第一封信》《第四章　长安城外故人来》，内容为原创武侠短章。
+- **权限不变**：视觉改造没有改变原有权限逻辑；`edit_post` 仍先校验作者，再处理表单，测试中强断言的提示语保持原样。
+- **后台**：教师验收用的 Django Admin 保持框架默认样式，方便直接查看 `BlogPost` 数据。
 
 ---
 
@@ -78,12 +91,14 @@ python manage.py runserver
 
 `python manage.py seed_demo` 会创建上述三个用户，以及 4 篇文章：
 
-- `开张第一篇`（作者 admin）
-- `为什么选择 Django`（作者 admin）
-- `周末读书笔记`（作者 admin）
-- `Alice 的第一篇文章`（作者 alice）
+- `第一章　雨落青石巷`（作者 admin）
+- `第二章　灯下旧剑鸣`（作者 admin）
+- `第三章　山雨欲来时`（作者 admin）
+- `外传　她寄来的第一封信`（作者 alice）
 
-另外，当前本地演示数据库中还通过 Admin 的 `/admin/blogs/blogpost/add/` 页面实际录入了一篇 `后台录入的短文`（作者 admin），用于验证“通过 Admin 发布文章”的要求。数据库文件 `db.sqlite3` 不提交到 Git，因为以上数据都可以用 `migrate + seed_demo` 重新生成；需要额外文章时，登录 `admin` 后在 Admin 后台点击“增加文章”即可。
+另外，当前本地演示数据库中还通过 Admin 的 `/admin/blogs/blogpost/add/` 页面实际录入了一篇 `第四章　长安城外故人来`（作者 admin），用于验证“通过 Admin 发布文章”的要求。数据库文件 `db.sqlite3` 不提交到 Git，因为以上数据都可以用 `migrate + seed_demo` 重新生成；需要额外文章时，登录 `admin` 后在 Admin 后台点击“增加文章”即可。
+
+`seed_demo` 对旧版数据做了兼容：如果数据库里还是旧标题（如 `开张第一篇`、`为什么选择 Django`、`周末读书笔记`、`Alice 的第一篇文章`），命令会就地改成新的网文章节标题，不会重复创建文章，也不会覆盖已经手改过的正文。
 
 ---
 
@@ -197,7 +212,7 @@ def edit_post(request, post_id):
 python manage.py test blogs
 ```
 
-当前结果：**26 个测试全部通过**（`Ran 26 tests in 6.809s / OK`）。
+当前结果：**26 个测试全部通过**。
 
 测试分组：
 
@@ -214,6 +229,16 @@ python manage.py test blogs
 
 ![首页](docs/images/home_guest.png)
 
+### 登录 / 注册（网文化文案）
+
+| 登卷（登录） | 入卷（注册） |
+| --- | --- |
+| ![登录](docs/images/login.png) | ![注册](docs/images/register.png) |
+
+### 文章详情（水墨正文排版）
+
+![文章详情](docs/images/post_detail.png)
+
 ### 作者发布文章 / 非作者编辑被拒绝
 
 | 新建文章（alice） | 越权编辑（bob 编辑 alice 的文章） |
@@ -223,6 +248,10 @@ python manage.py test blogs
 ### Django Admin 文章列表
 
 ![Admin 文章列表](docs/images/admin_posts.png)
+
+### 手机端首页
+
+![手机端首页](docs/images/home_mobile.png)
 
 ---
 
@@ -251,3 +280,4 @@ python manage.py test blogs
 - 当前使用 SQLite、`DEBUG=True`，`SECRET_KEY` 位于源码中，仅适合课程演示；部署前应改为环境变量、关闭 DEBUG、使用 PostgreSQL 并启用 HTTPS。
 - 文章目前为纯文本，可继续增加分页、Markdown 渲染、搜索、文章删除与编辑历史。
 - 页面仅对作者展示“编辑”入口，这是界面优化；真正的权限控制始终在后端视图，后续改动也应保留自动化测试覆盖越权场景。
+- 水墨视觉只覆盖用户可见的博客页面；Django Admin 仍为框架默认样式。若需要后台也统一风格，可再覆盖 `templates/admin/base_site.html`，但不影响作业功能。

@@ -1,60 +1,123 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}首页 · Blog{% endblock %}
+{% block title %}卷首 · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">PERSONAL BLOG</p>
-  <h1>记录思考，<br>分享见闻。</h1>
-  <p class="hero-text">
-    一个用 Django 搭建的简洁博客。所有人都可以自由阅读，
-    注册用户可以用自己的账号发布文章，并管理自己写下的内容。
-  </p>
-  <div class="hero-actions">
-    {% if user.is_authenticated %}
-      <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">写一篇文章</a>
-    {% else %}
-      <a class="btn btn-primary" href="{% url 'blogs:register' %}">注册成为作者</a>
-      <a class="btn btn-ghost" href="{% url 'blogs:login' %}">已有账号，登录</a>
-    {% endif %}
+  <div class="hero-copy">
+    <p class="eyebrow">一纸江湖 · 半卷尘缘</p>
+    <h1 class="hero-title">落笔成章，<br><em>字里有江湖。</em></h1>
+    <p class="hero-text">
+      青石巷的雨还在下，长安城的灯已经亮了。这里不问来路，只收故事。
+      翻开任意一卷，读别人的江湖；提笔落墨，写你自己的传说。
+    </p>
+    <div class="hero-actions">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">落笔开新卷</a>
+        <a class="btn btn-ghost" href="#scrolls">翻一翻卷中旧事</a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'blogs:register' %}">入卷阅世</a>
+        <a class="btn btn-ghost" href="{% url 'blogs:login' %}">故人归卷</a>
+      {% endif %}
+    </div>
+    <p class="hero-meta">公开阅卷 · 登卷执笔 &nbsp;·&nbsp; 已藏 {{ posts|length }} 卷故事</p>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <svg class="ink-scene" viewBox="0 0 560 540" role="presentation" focusable="false">
+      <defs>
+        <radialGradient id="ink-moon" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#fffdf7" stop-opacity=".95"/>
+          <stop offset="70%" stop-color="#e8dfcc" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#e8dfcc" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ink-mist" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#f3eee2" stop-opacity="0"/>
+          <stop offset="55%" stop-color="#f8f3e8" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#f3eee2" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ink-mountain" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#5d6259" stop-opacity=".58"/>
+          <stop offset="100%" stop-color="#2d2c27" stop-opacity=".22"/>
+        </linearGradient>
+        <filter id="ink-soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+        <filter id="ink-far" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="14"/>
+        </filter>
+      </defs>
+      <circle cx="374" cy="160" r="130" fill="url(#ink-moon)"/>
+      <circle cx="374" cy="160" r="94" fill="#f7f1e3" opacity=".65"/>
+      <g filter="url(#ink-far)">
+        <path d="M-40 340 C30 295 85 310 130 278 C180 242 215 278 260 246 C310 210 350 250 395 226 C445 200 490 232 600 200 L600 450 L-40 450 Z" fill="#9a988e" opacity=".42"/>
+      </g>
+      <g filter="url(#ink-soft)">
+        <path d="M-40 390 C30 342 82 360 132 326 C178 295 214 332 258 306 C305 278 342 322 388 300 C430 280 474 302 600 264 L600 480 L-40 480 Z" fill="url(#ink-mountain)"/>
+      </g>
+      <path d="M-40 520 C10 438 72 410 130 432 C180 451 218 414 274 432 C322 448 365 416 420 432 C470 446 510 428 600 438 L600 560 L-40 560 Z" fill="#24231f" opacity=".82"/>
+      <ellipse cx="270" cy="390" rx="280" ry="58" fill="url(#ink-mist)"/>
+      <path d="M370 440 C384 436 400 436 414 440 L428 447 L356 447 Z" fill="#1c1b18" opacity=".8"/>
+      <path d="M397 442 L397 420" stroke="#1c1b18" stroke-width="2.5" opacity=".75"/>
+      <path d="M402 424 Q418 432 430 428" stroke="#1c1b18" stroke-width="1.5" fill="none" opacity=".55"/>
+      <g stroke="#3a3832" fill="none" stroke-width="2" opacity=".55" stroke-linecap="round">
+        <path d="M96 128 q10 -9 20 0 M126 104 q8 -7 16 0 M72 166 q7 -6 14 0"/>
+      </g>
+      <g transform="translate(428 346) rotate(-3)">
+        <rect width="48" height="48" rx="2" fill="#9c3527"/>
+        <rect x="4" y="4" width="40" height="40" fill="none" stroke="#f4eee1" stroke-opacity=".55"/>
+        <text x="24" y="34" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="27" fill="#f8f2e5">墨</text>
+      </g>
+    </svg>
   </div>
 </section>
 
-<section class="section" aria-labelledby="all-posts-title">
+<section class="section" id="scrolls" aria-labelledby="all-posts-title">
   <div class="section-head">
-    <h2 id="all-posts-title">全部文章</h2>
-    <span class="count">{{ posts|length }} 篇 · 按发布时间从早到晚</span>
+    <div>
+      <p class="section-kicker">卷中藏事</p>
+      <h2 id="all-posts-title">江湖纪事</h2>
+    </div>
+    <span class="count">共 {{ posts|length }} 卷 · 依时序铺陈</span>
   </div>
 
   <div class="post-list">
     {% for post in posts %}
       <article class="post-card">
-        <div class="post-meta">
-          <span class="avatar" aria-hidden="true">{{ post.owner.username|slice:":1"|upper }}</span>
-          <span class="author">{{ post.owner.username }}</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日 H:i" }}</time>
+        <div class="post-index" aria-hidden="true">
+          <span>卷</span>
+          <strong>{{ forloop.counter|stringformat:"02d" }}</strong>
         </div>
-        <h3 class="post-title">
-          <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
-        </h3>
-        <p class="post-excerpt">{{ post.text|truncatechars:160 }}</p>
-        <div class="post-footer">
-          <a class="read-more" href="{{ post.get_absolute_url }}">阅读全文 <span aria-hidden="true">→</span></a>
-          {% if user == post.owner %}
-            <a class="edit-link" href="{% url 'blogs:edit_post' post.pk %}">编辑</a>
-          {% endif %}
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="avatar" aria-hidden="true">{{ post.owner.username|slice:":1"|upper }}</span>
+            <span class="author">{{ post.owner.username }}</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>执笔</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日 H:i" }}</time>
+          </div>
+          <h3 class="post-title">
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+          </h3>
+          <p class="post-excerpt">{{ post.text|truncatechars:170 }}</p>
+          <div class="post-footer">
+            <a class="read-more" href="{{ post.get_absolute_url }}">展卷细读 <span aria-hidden="true">→</span></a>
+            {% if user == post.owner %}
+              <a class="edit-link" href="{% url 'blogs:edit_post' post.pk %}">修订此章</a>
+            {% endif %}
+          </div>
         </div>
       </article>
     {% empty %}
       <div class="empty-state">
-        <div class="empty-mark" aria-hidden="true">✎</div>
-        <h3>还没有文章</h3>
-        <p>这里空空如也。登录后写下第一篇文章，让这里热闹起来吧。</p>
+        <div class="empty-mark" aria-hidden="true">空</div>
+        <h3>卷中尚是白纸</h3>
+        <p>风已经起了，故事还没有开头。登录后写下第一行字，让这卷墨痕有了归处。</p>
         {% if user.is_authenticated %}
-          <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">写第一篇文章</a>
+          <a class="btn btn-primary" href="{% url 'blogs:new_post' %}">提笔写下第一卷</a>
         {% else %}
-          <a class="btn btn-primary" href="{% url 'blogs:login' %}">登录后开始写作</a>
+          <a class="btn btn-primary" href="{% url 'blogs:login' %}">先登卷，再落笔</a>
         {% endif %}
       </div>
     {% endfor %}

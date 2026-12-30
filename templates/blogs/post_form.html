@@ -1,6 +1,6 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}{{ page_title }} · Blog{% endblock %}
+{% block title %}{{ page_title }} · 墨痕录{% endblock %}
 
 {% block content %}
 <section class="form-page">
@@ -9,14 +9,14 @@
     <h1>{{ page_title }}</h1>
     <p class="form-hint">
       {% if post %}
-        修改后点击“保存修改”即可更新文章。只有作者本人可以编辑这篇文章。
+        旧章重提，字句皆可改；但这一卷的主人，仍只有你。
       {% else %}
-        文章发布后会以你的账号署名，所有访问者都可以阅读。
+        落笔之后，故事便有了归处。所有过客皆可阅卷，唯你可署此名。
       {% endif %}
     </p>
   </header>
 
-  <form class="card form-card" method="post" novalidate>
+  <form class="form-card" method="post" novalidate>
     {% csrf_token %}
 
     {% if form.non_field_errors %}
@@ -39,11 +39,12 @@
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
       {% if post %}
-        <a class="btn btn-ghost" href="{{ post.get_absolute_url }}">取消</a>
+        <a class="btn btn-ghost" href="{{ post.get_absolute_url }}">收笔不修</a>
       {% else %}
-        <a class="btn btn-ghost" href="{% url 'blogs:home' %}">取消</a>
+        <a class="btn btn-ghost" href="{% url 'blogs:home' %}">暂不落墨</a>
       {% endif %}
     </div>
   </form>
+  <p class="form-quote">“文章本天成，妙手偶得之。”</p>
 </section>
 {% endblock %}
