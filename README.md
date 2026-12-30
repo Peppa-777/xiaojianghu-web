@@ -9,7 +9,7 @@
 - 全站采用黑白纸纹、墨色正文与蓝绿印章的水墨视觉，导航、表单、提示与示例文章均使用网文小说风格文案；
 - 自带 26 个自动化测试与演示数据命令。
 
-项目仓库名为 **小小网页**；仓库地址（提交前请替换为你的真实地址）：`https://github.com/你的用户名/小小网页`
+项目名为 **小江湖web**；GitHub 仓库 URL 使用 ASCII 名称 `xiaojianghu-web`（提交前请把“你的用户名”替换为真实 GitHub 用户名）：`https://github.com/你的用户名/xiaojianghu-web`
 
 ---
 
@@ -273,7 +273,7 @@ Overleaf 版正文共 **4 页**（要求不超过 5 页），含封面与批阅�
 
 ## 提交前检查清单
 
-1. 在 GitHub 新建仓库 **小小网页**，推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
+1. 在 GitHub 新建仓库 **小江湖web**（仓库 URL 使用 `xiaojianghu-web`，描述可写“小江湖web——Django 博客系统”），推送 `django-blog/` 目录下的源码、模板、静态文件、测试、README、截图和报告。
 2. 把仓库权限开放给助教和老师（可加为 Collaborator，或确认老师要求的公开/私有设置）。
 3. 将本 README 中的仓库地址占位符替换为真实地址，并在实验报告中补充 GitHub 地址。
 4. 重新执行一次 `python manage.py test blogs`，确认全部通过。
